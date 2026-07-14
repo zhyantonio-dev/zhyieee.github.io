@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 9th Monthsarry</title>
+  <style>
+    :root {
+      --pink: #ff5ca8;
+      --rose: #ff8ea8;
+      --cream: #fff7fb;
+      --text: #4b2f3b;
+      --muted: #7a5966;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #fff7fb 0%, #ffe7ef 35%, #ffdce8 100%);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: min(1000px, 100%);
+      position: relative;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,92,168,0.16);
+      border-radius: 32px;
+      box-shadow: 0 30px 70px rgba(179, 65, 120, 0.18);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-pill {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #ffe3ee;
+      color: var(--pink);
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      margin: 0 0 12px;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      font-size: 1.02rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.75;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover { transform: translateY(-2px); }
+
+    .primary {
+      background: linear-gradient(135deg, var(--pink), var(--rose));
+      color: white;
+      box-shadow: 0 12px 24px rgba(255,92,168,0.22);
+    }
+
+    .secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid rgba(255,92,168,0.2);
+    }
+
+    .panel {
+      background: linear-gradient(135deg, rgba(255,92,168,0.22), rgba(255,255,255,0.85));
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      gap: 12px;
+    }
+
+    .ring {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 10px solid rgba(255,255,255,0.8);
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--pink), var(--rose));
+      color: white;
+      font-size: 3.2rem;
+      font-weight: 800;
+      box-shadow: 0 16px 36px rgba(255,92,168,0.2);
+    }
+
+    .panel small {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .message {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: #fff7fb;
+      border: 1px solid rgba(255,92,168,0.15);
+      color: var(--muted);
+      line-height: 1.7;
+      display: none;
+    }
+
+    .message.show { display: block; }
+
+    .footer {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer div {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff7fb;
+      text-align: center;
+      border: 1px solid rgba(255,92,168,0.1);
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: rgba(255,92,168,0.75);
+      border-radius: 50%;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .heart {
+      position: absolute;
+      top: -18px;
+      right: -8px;
+      font-size: 120px;
+      color: rgba(255,92,168,0.12);
+      transform: rotate(18deg);
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); opacity: .7; }
+      50% { transform: translateY(-16px) scale(1.2); opacity: 1; }
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .card { padding: 24px; }
+      .footer { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="sparkles" aria-hidden="true">
+        <span class="sparkle" style="top: 10%; left: 8%; animation-delay: 0s;"></span>
+        <span class="sparkle" style="top: 22%; left: 76%; animation-delay: 1s;"></span>
+        <span class="sparkle" style="top: 70%; left: 18%; animation-delay: 1.8s;"></span>
+        <span class="sparkle" style="top: 80%; left: 74%; animation-delay: 2.4s;"></span>
+      </div>
+      <div class="heart">♡</div>
+
+      <div class="top-pill">9 months of unending love</div>
+
+      <div class="hero">
+        <div>
+          <h1>Happy 9th Monthsarry, my Babii.</h1>
+          <p class="subtitle">
+            I'ts been 9 months na babii, and we've been through so much together na, i just wanted to say, HAPPYYY 9 MONTHSSSS BABIIII!!!!
+          </p>
+
+          <div class="actions">
+            <button class="primary" id="revealBtn">Read me!</button>
+          </div>
+
+          <div class="message" id="messageBox">
+            <P>
+                Hiii cuteee! i just wanted to say, HAPPY 9 MONTHS BABIII! I love youuuu sooooo muchhhh cuteeee!! babii, thank youuu ti amin po, and I'm really sorryy for the way i've been for this past months po, ammok nga nagalas nak.. isu sorryy ti am amin babii
+                i didn't mean to do all of those po.. I'm really sorryy for all the pain i've caused you babii, i really didn't mean to hurt you po.. i just wanted to show you that i love you deeply.. and i hope you can still forgive me pa.. 
+                i do really loveee youuu po, i just suck at showing it to you.. I'll always be here babii wen? so just approach me whenever you need me, owkieee?
+                HAPPYYY 9TH MONTHSSSS BABIII!!! I LOVEEE EYOU SOOO MUCHIEEEEE! MWAPSSS MWAPSSS MWAPSSSS!!!! <3
+            </P>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ring">9</div>
+          <small>9 months and still counting, I'll never get tired of you babii.. wen?</small>
+        </div>
+      </div>
+
+  <script>
+    const btn = document.getElementById('revealBtn');
+    const box = document.getElementById('messageBox');
+    btn.addEventListener('click', () => {
+      box.classList.toggle('show');
+      btn.textContent = box.classList.contains('show') ? 'Hide the note' : 'Open my little note';
+    });
+  </script>
+</body>
+</html>
